@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-035401-6D55-MeansDominatingTheGeometricMeanYieldClassAMatrices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $m:(0,\\infty)\\times(0,\\infty)\\to(0,\\infty)$ be a mean in the sense specified in the assumptions. Suppose that $m(a,b)\\ge \\sqrt{ab}$ for every $a,b>0$.\n\nFor each positive integer $n$ and each family of positive real numbers $\\lambda_1,\\ldots,\\lambda_n$, let $M=[m(\\lambda_i,\\lambda_j)]_{i,j=1}^n$. A real symmetric matrix belongs to class $\\mathcal A$ if all its entries are strictly positive and it has exactly one strictly positive eigenvalue, counted with multiplicity.\n\nMust $M$ belong to class $\\mathcal A$ for every such mean, every $n$, and every such family?",
+          "title": "Do means at least as large as the geometric mean yield class A matrices?",
+          "value": "The question tests whether a scalar lower bound by the geometric mean controls how many positive eigenvalues the associated matrices can have."
+        },
+        "zh": {
+          "statement": "设 $m:(0,\\infty)\\times(0,\\infty)\\to(0,\\infty)$ 是满足下列假设的均值，并且对所有 $a,b>0$ 都有 $m(a,b)\\ge\\sqrt{ab}$。\n\n对每个正整数 $n$ 和任意一族正实数 $\\lambda_1,\\ldots,\\lambda_n$，令 $M=[m(\\lambda_i,\\lambda_j)]_{i,j=1}^n$。若一个实对称矩阵的每个元素都严格为正，且恰有一个严格为正的特征值（按重数计），则称它属于 $\\mathcal A$ 类。\n\n对每个这样的均值、每个 $n$ 和每族这样的输入，$M$ 都必属于 $\\mathcal A$ 类吗？",
+          "title": "处处不小于几何平均的均值是否总产生 A 类矩阵？",
+          "value": "此问考察以几何平均为下界的标量不等式，是否足以控制相应均值矩阵的正特征值个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rajendra Bhatia",
+          "Tanvi Jain"
+        ],
+        "locator": "Section One, first question on printed page 208 and PDF page 3",
+        "path": "README.md",
+        "prior_credit": "Bhatia and Jain posed the question in the introduction. Their integral representation of the logarithmic mean expresses it as an average of Heinz means, and each Heinz mean is at least the geometric mean by the arithmetic and geometric mean inequality. Their theorem on the logarithmic mean gives at least two positive eigenvalues for three distinct positive inputs, as proved in Appendix A. This supplies a counterexample to the question. The fixed Trureturing three point theorem also supplies a counterexample through the binomial mean of order one half.",
+        "revision": "eaef5d65bad918935fb3f70982672ca20a966cea",
+        "sha256": "43ef5eb63a613b8ee2949cd387d46383cb34194ed63ef1c74a72ade0bbb006c9"
+      },
+      "state": "preparing",
+      "target_digest": "86eca100469248dcaeca9231ce0a77bd9daee8519542650ec07088ed95d1b8a1"
+    }
+  }
 }
