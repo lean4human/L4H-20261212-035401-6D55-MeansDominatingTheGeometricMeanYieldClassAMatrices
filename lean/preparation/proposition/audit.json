@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When the arguments coincide, the two bounds force the common input as output. The strict positivity guards apply to both arguments.",
+      "clause": "mean-symmetry-and-bounds",
+      "conclusion": "These hypotheses imply symmetry and strict entrywise positivity for the associated mean matrix whenever all the inputs are positive.",
+      "definitions": "A total real function represents the source map by restriction to the positive quadrant. The lower interval bound gives a positive output on this quadrant.",
+      "dependencies": "The clause uses the real order and the elementary minimum and maximum of two inputs.",
+      "hypotheses": "Symmetry and the lower and upper interval bounds are the first two properties required of a mean on printed page 207.",
+      "nonvacuity": "The geometric mean is symmetric and lies between its two positive arguments. An arbitrary mean on positive pairs can be extended to a total real function.",
+      "quantifiers": "The universal mean variable is followed by conditions on every pair of strictly positive real inputs.",
+      "scope_and_credit": "This is the definition of a mean in Section One of the Bhatia and Jain article, with the class A test imposed later.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Scale one gives an identity. Scaling equal positive inputs preserves the diagonal value imposed by the interval bounds.",
+      "clause": "positive-homogeneity",
+      "conclusion": "The equality imposes positive homogeneity of degree one on the scalar mean used throughout the target.",
+      "definitions": "Both inputs are multiplied by a single scale and the output is multiplied by the same scale.",
+      "dependencies": "The formal expression uses multiplication and equality in the real numbers.",
+      "hypotheses": "The Lean antecedents require strict positivity of the two inputs and the scale before imposing the homogeneity equality.",
+      "nonvacuity": "The geometric mean is positively homogeneous, so the scale condition is compatible with the other mean axioms.",
+      "quantifiers": "Every pair of positive real inputs and every strictly positive real scale are independently quantified.",
+      "scope_and_credit": "This is the third mean property on printed page 207. The manuscript and Lean use the same positive range for the scale.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coordinate may remain unchanged in the comparison. The continuity requirement only concerns points with both coordinates strictly positive.",
+      "clause": "monotonicity-and-continuity",
+      "conclusion": "The mean preserves the weak coordinatewise order, and its uncurried form is continuous on the full positive quadrant.",
+      "definitions": "Fixing either coordinate recovers separate monotonicity. Two successive one coordinate comparisons recover product order monotonicity.",
+      "dependencies": "Mathlib supplies the product of real spaces, its topology, and the predicate for continuity on a set.",
+      "hypotheses": "Positivity of the lower pair and the two weak inequalities force positivity of the upper pair. Joint continuity is on the stated open set.",
+      "nonvacuity": "The geometric mean is continuous and nondecreasing on positive inputs. The endpoint means in the paper also illustrate the weak order convention.",
+      "quantifiers": "The ordered pair comparison ranges over all lower and upper pairs, and continuity is required at every point of the positive quadrant.",
+      "scope_and_credit": "These are the fourth and fifth mean properties on printed page 207. The minimum and maximum examples in subsection Two confirm the weak interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal positive arguments give equality. The comparison includes pairs with equality and makes no strict lower bound assumption.",
+      "clause": "geometric-mean-lower-bound",
+      "conclusion": "The Lean weak inequality places the square root on the lower side and the mean on the upper side, matching the first question.",
+      "definitions": "The geometric mean is the nonnegative real square root of the product of the two inputs.",
+      "dependencies": "Mathlib supplies the real square root and the real order used in the pointwise inequality.",
+      "hypotheses": "Both inputs are strictly positive. The comparison allows equality and requires the value of the mean to be at least the square root.",
+      "nonvacuity": "The geometric mean itself realizes equality everywhere. The logarithmic mean also satisfies the lower bound.",
+      "quantifiers": "The comparison ranges over every pair of strictly positive real numbers before the matrix order and input family are quantified.",
+      "scope_and_credit": "This is the hypothesis of the first question on printed page 208. The second question compares in the opposite direction and applies the entrywise reciprocal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural number zero yields matrix order one. Constant families and partial repetitions are permitted at every positive order.",
+      "clause": "finite-positive-inputs",
+      "conclusion": "Class A is asserted for the square matrix assembled from that family using the specified mean.",
+      "definitions": "Each matrix entry applies the same mean to the two inputs indexed by its row and column.",
+      "dependencies": "The index type of the real matrix is the finite set of the specified successor size.",
+      "hypotheses": "Each coordinate is strictly positive, and there are no distinctness, ordering, or injectivity assumptions on the family.",
+      "nonvacuity": "Any positive constant supplies a family for every allowed order. In particular, the all ones family is admissible.",
+      "quantifiers": "The quantifiers range over every positive finite matrix order and every indexed family of that length after the mean is chosen.",
+      "scope_and_credit": "This formalizes the matrix defined across printed pages 207 and 208 and the universal family in the first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues are omitted. When all inputs coincide, the matrix is a positive multiple of the all ones matrix and contributes exactly one positive eigenvalue.",
+      "clause": "class-a-conclusion",
+      "conclusion": "The class A test is the conjunction of positive entries and exactly one strictly positive eigenvalue, as required in the affirmative proposition.",
+      "definitions": "Hermitian for real matrices is symmetry. A nonsymmetric matrix receives count zero, so the requirement of count one also enforces symmetry.",
+      "dependencies": "Mathlib gives the real eigenvalues of a Hermitian matrix indexed with multiplicity, and finite filtering counts the positive ones.",
+      "hypotheses": "Symmetry of the mean gives symmetry of the generated matrix and the positive lower interval bound supplies positive entries.",
+      "nonvacuity": "The geometric mean matrix is the outer product of the vector of square roots with itself. It lies in class A at every positive order.",
+      "quantifiers": "Every entry is tested for strict positivity, and the count ranges over the full finite family of eigenvalues indexed with multiplicity.",
+      "scope_and_credit": "The definition is on printed page 207. Bhatia and Jain ask the universal claim on the next page and give the logarithmic mean counterexample later.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d365e39f643fd74d9639e0ce8a80a757ac5cc815fef152d76fc6b63f7093e2b",
+  "repository": "lean4human/L4H-20261212-035401-6D55-MeansDominatingTheGeometricMeanYieldClassAMatrices",
+  "reviewer_operation": "site-review-4FIXoiJanWEOSuLrv_Zi3_0Rd5G_auhewjtg_HkABJ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement expresses the first question of Section One on printed page 208. The clauses trace the five mean axioms, the geometric mean comparison, the universal quantifiers over positive finite input families, and the defining conditions of class A to the preceding definitions on printed page 207 and the question itself. The target asserts precisely the affirmative answer. Section Two, subsection Four and Appendix A supply the logarithmic mean counterexample for three distinct inputs. The frozen statement covers repeated inputs, as the original question does.",
+  "source_digest": "43ef5eb63a613b8ee2949cd387d46383cb34194ed63ef1c74a72ade0bbb006c9",
+  "target_id": "proposition"
+}

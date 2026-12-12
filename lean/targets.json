@@ -24,6 +24,30 @@
           "value": "此问考察以几何平均为下界的标量不等式，是否足以控制相应均值矩阵的正特征值个数。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal arguments force the mean to return the common value. Matrix order one and repeated positive inputs are included. Strict input positivity excludes zero, and the strict spectral comparison excludes zero eigenvalues from the count.",
+        "correspondence": {
+          "conclusion": "For every positive finite matrix order and every positive input family, the resulting matrix is required to belong to class A. The proposition states the affirmative answer to the paper question.",
+          "correspondence": "The bounds imply that the mean sends positive pairs to positive outputs. The symmetry hypothesis makes the real matrix Hermitian. The filtered finite index set counts its strictly positive eigenvalues with multiplicity.",
+          "definitions": "Printed page 207 defines the five properties of a mean and defines class A by real symmetry, strictly positive entries, and exactly one positive eigenvalue counted with multiplicity.",
+          "hypotheses": "The target requires symmetry, interval bounds, positive homogeneity of degree one, monotonicity in each argument, and joint continuity on the positive quadrant. It then assumes the geometric mean lower bound for every positive pair.",
+          "reviewer": "site-review-4FIXoiJanWEOSuLrv_Zi3_0Rd5G_auhewjtg_HkABJ8",
+          "scope": "This is the first question in Section One of the journal article. The Stolarsky conjecture in Section Two has its own parameter range and conclusion. The order one half case of the fixed three point theorem provides a witness against this universal proposition.",
+          "source_statement": "The first question in the opening paragraph on printed page 208 asks whether every mean that dominates the geometric mean gives a class A matrix for every positive input family."
+        },
+        "dependencies": "The frozen target imports Mathlib for real square roots, continuity, matrices, and the spectrum of a Hermitian matrix. The Trureturing theorem is used in the separate disproof.",
+        "domains": "The scalar variables and the positive scale are real, matrix sizes are positive integers, and each input is a positive real number. Lean encodes the matrix order as the successor of a natural number.",
+        "evidence": {
+          "audit_sha256": "7968340098b6eeabec011b3dba4af66ab2a53c3a8f57ef5d9a12d0cd069f04e9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d365e39f643fd74d9639e0ce8a80a757ac5cc815fef152d76fc6b63f7093e2b"
+        },
+        "nonvacuity": "The geometric mean satisfies all assumptions, with equality in the lower bound. The logarithmic mean and the order one half binomial mean also satisfy them and supply three input counterexamples.",
+        "preparer": "site-publication-eaef5d65bad918935fb3f70982672ca20a966cea",
+        "reviewer": "site-review-4FIXoiJanWEOSuLrv_Zi3_0Rd5G_auhewjtg_HkABJ8",
+        "source_sha256": "43ef5eb63a613b8ee2949cd387d46383cb34194ed63ef1c74a72ade0bbb006c9",
+        "target_digest": "86eca100469248dcaeca9231ce0a77bd9daee8519542650ec07088ed95d1b8a1"
+      },
       "source": {
         "authors": [
           "Rajendra Bhatia",
@@ -35,7 +59,7 @@
         "revision": "eaef5d65bad918935fb3f70982672ca20a966cea",
         "sha256": "43ef5eb63a613b8ee2949cd387d46383cb34194ed63ef1c74a72ade0bbb006c9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "86eca100469248dcaeca9231ce0a77bd9daee8519542650ec07088ed95d1b8a1"
     }
   }
