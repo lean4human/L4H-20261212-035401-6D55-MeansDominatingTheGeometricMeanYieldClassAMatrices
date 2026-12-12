@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A mean $m$ is symmetric, satisfies $\\min(a,b)\\le m(a,b)\\le\\max(a,b)$ for every $a,b>0$",
+      "id": "mean-symmetry-and-bounds",
+      "lean_fragment": "  ∀ m : ℝ → ℝ → ℝ,\n    (∀ a b : ℝ, 0 < a → 0 < b → m a b = m b a) →\n    (∀ a b : ℝ, 0 < a → 0 < b → min a b ≤ m a b ∧ m a b ≤ max a b) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfies $m(ca,cb)=c\\,m(a,b)$ for every $a,b,c>0$.",
+      "id": "positive-homogeneity",
+      "lean_fragment": "    (∀ a b c : ℝ, 0 < a → 0 < b → 0 < c → m (c * a) (c * b) = c * m a b) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is nondecreasing in each variable and jointly continuous on the positive quadrant.",
+      "id": "monotonicity-and-continuity",
+      "lean_fragment": "    (∀ a b c d : ℝ, 0 < a → 0 < b → a ≤ c → b ≤ d → m a b ≤ m c d) →\n    ContinuousOn (fun p : ℝ × ℝ => m p.1 p.2) {p : ℝ × ℝ | 0 < p.1 ∧ 0 < p.2} →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that $m(a,b)\\ge \\sqrt{ab}$ for every $a,b>0$.",
+      "id": "geometric-mean-lower-bound",
+      "lean_fragment": "    (∀ a b : ℝ, 0 < a → 0 < b → Real.sqrt (a * b) ≤ m a b) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$ and each family of positive real numbers $\\lambda_1,\\ldots,\\lambda_n$, let $M=[m(\\lambda_i,\\lambda_j)]_{i,j=1}^n$.",
+      "id": "finite-positive-inputs",
+      "lean_fragment": "    ∀ (n : ℕ) (a : Fin (n + 1) → ℝ), (∀ i, 0 < a i) →\n      inClassA (n + 1) (fun i j => m (a i) (a j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A real symmetric matrix belongs to class $\\mathcal A$ if all its entries are strictly positive and it has exactly one strictly positive eigenvalue, counted with multiplicity.\n\nMust $M$ belong to class $\\mathcal A$ for every such mean, every $n$, and every such family?",
+      "id": "class-a-conclusion",
+      "lean_fragment": "  let numPosEig (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ) : ℕ :=\n    if h : M.IsHermitian then\n      (Finset.univ.filter fun i => 0 < h.eigenvalues i).card\n    else 0\n  let inClassA (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n    (∀ i j, 0 < M i j) ∧ numPosEig n M = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-eaef5d65bad918935fb3f70982672ca20a966cea",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement tests every mean satisfying the five defining properties and every nonempty finite family of positive inputs, with repeated inputs allowed. The logarithmic mean supplies a counterexample on three distinct inputs.",
+      "credit": "Rajendra Bhatia and Tanvi Jain posed the question and gave the logarithmic mean example in the same article. The Trureturing development supplies a three point counterexample using the binomial mean of order one half.",
+      "motivation": "A pointwise lower bound by the geometric mean is a condition on pairs of scalars. Bhatia and Jain ask whether this condition forces every associated mean matrix to have exactly one positive eigenvalue.",
+      "statement": "Let $m:(0,\\infty)\\times(0,\\infty)\\to(0,\\infty)$ be a mean in the sense specified in the assumptions. Suppose that $m(a,b)\\ge \\sqrt{ab}$ for every $a,b>0$.\n\nFor each positive integer $n$ and each family of positive real numbers $\\lambda_1,\\ldots,\\lambda_n$, let $M=[m(\\lambda_i,\\lambda_j)]_{i,j=1}^n$. A real symmetric matrix belongs to class $\\mathcal A$ if all its entries are strictly positive and it has exactly one strictly positive eigenvalue, counted with multiplicity.\n\nMust $M$ belong to class $\\mathcal A$ for every such mean, every $n$, and every such family?",
+      "title": "Do means at least as large as the geometric mean yield class A matrices?"
+    },
+    "zh": {
+      "contribution": "形式化命题覆盖满足五条性质的所有均值，以及任意非空正实数有限族，允许输入重复。对数平均在三个互异正输入上给出反例。",
+      "credit": "拉金德拉·巴蒂亚与坦维·贾因在论文中提出此问，并在同篇论文中给出对数平均的例子。Trureturing 的三点定理也可通过二分之一阶二项平均给出反例。",
+      "motivation": "以几何平均为下界是对每一对标量输入的要求。巴蒂亚和贾因问，这一要求能否迫使相应的每个均值矩阵恰有一个正特征值。",
+      "statement": "设 $m:(0,\\infty)\\times(0,\\infty)\\to(0,\\infty)$ 是满足下列假设的均值，并且对所有 $a,b>0$ 都有 $m(a,b)\\ge\\sqrt{ab}$。\n\n对每个正整数 $n$ 和任意一族正实数 $\\lambda_1,\\ldots,\\lambda_n$，令 $M=[m(\\lambda_i,\\lambda_j)]_{i,j=1}^n$。若一个实对称矩阵的每个元素都严格为正，且恰有一个严格为正的特征值（按重数计），则称它属于 $\\mathcal A$ 类。\n\n对每个这样的均值、每个 $n$ 和每族这样的输入，$M$ 都必属于 $\\mathcal A$ 类吗？",
+      "title": "处处不小于几何平均的均值是否总产生 A 类矩阵？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-035401-6D55-MeansDominatingTheGeometricMeanYieldClassAMatrices",
+  "review_scope": {
+    "boundary_cases": "Equal arguments force the mean to return the common value. Matrix order one and repeated positive inputs are included. Strict input positivity excludes zero, and the strict spectral comparison excludes zero eigenvalues from the count.",
+    "correspondence": {
+      "conclusion": "For every positive finite matrix order and every positive input family, the resulting matrix is required to belong to class A. The proposition states the affirmative answer to the paper question.",
+      "correspondence": "The bounds imply that the mean sends positive pairs to positive outputs. The symmetry hypothesis makes the real matrix Hermitian. The filtered finite index set counts its strictly positive eigenvalues with multiplicity.",
+      "definitions": "Printed page 207 defines the five properties of a mean and defines class A by real symmetry, strictly positive entries, and exactly one positive eigenvalue counted with multiplicity.",
+      "hypotheses": "The target requires symmetry, interval bounds, positive homogeneity of degree one, monotonicity in each argument, and joint continuity on the positive quadrant. It then assumes the geometric mean lower bound for every positive pair.",
+      "reviewer": "site-review-4FIXoiJanWEOSuLrv_Zi3_0Rd5G_auhewjtg_HkABJ8",
+      "scope": "This is the first question in Section One of the journal article. The Stolarsky conjecture in Section Two has its own parameter range and conclusion. The order one half case of the fixed three point theorem provides a witness against this universal proposition.",
+      "source_statement": "The first question in the opening paragraph on printed page 208 asks whether every mean that dominates the geometric mean gives a class A matrix for every positive input family."
+    },
+    "dependencies": "The frozen target imports Mathlib for real square roots, continuity, matrices, and the spectrum of a Hermitian matrix. The Trureturing theorem is used in the separate disproof.",
+    "domains": "The scalar variables and the positive scale are real, matrix sizes are positive integers, and each input is a positive real number. Lean encodes the matrix order as the successor of a natural number.",
+    "nonvacuity": "The geometric mean satisfies all assumptions, with equality in the lower bound. The logarithmic mean and the order one half binomial mean also satisfy them and supply three input counterexamples.",
+    "preparer": "site-publication-eaef5d65bad918935fb3f70982672ca20a966cea",
+    "reviewer": "site-review-4FIXoiJanWEOSuLrv_Zi3_0Rd5G_auhewjtg_HkABJ8",
+    "source_sha256": "43ef5eb63a613b8ee2949cd387d46383cb34194ed63ef1c74a72ade0bbb006c9",
+    "target_digest": "86eca100469248dcaeca9231ce0a77bd9daee8519542650ec07088ed95d1b8a1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rajendra Bhatia",
+      "Tanvi Jain"
+    ],
+    "locator": "Section One, first question on printed page 208 and PDF page 3",
+    "path": "README.md",
+    "prior_credit": "Bhatia and Jain posed the question in the introduction. Their integral representation of the logarithmic mean expresses it as an average of Heinz means, and each Heinz mean is at least the geometric mean by the arithmetic and geometric mean inequality. Their theorem on the logarithmic mean gives at least two positive eigenvalues for three distinct positive inputs, as proved in Appendix A. This supplies a counterexample to the question. The fixed Trureturing three point theorem also supplies a counterexample through the binomial mean of order one half.",
+    "revision": "eaef5d65bad918935fb3f70982672ca20a966cea",
+    "sha256": "43ef5eb63a613b8ee2949cd387d46383cb34194ed63ef1c74a72ade0bbb006c9"
+  },
+  "source_digest": "43ef5eb63a613b8ee2949cd387d46383cb34194ed63ef1c74a72ade0bbb006c9",
+  "sources": {
+    "README.md": {
+      "sha256": "43ef5eb63a613b8ee2949cd387d46383cb34194ed63ef1c74a72ade0bbb006c9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let numPosEig (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ) : ℕ :=\n    if h : M.IsHermitian then\n      (Finset.univ.filter fun i => 0 < h.eigenvalues i).card\n    else 0\n  let inClassA (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n    (∀ i j, 0 < M i j) ∧ numPosEig n M = 1\n  ∀ m : ℝ → ℝ → ℝ,\n    (∀ a b : ℝ, 0 < a → 0 < b → m a b = m b a) →\n    (∀ a b : ℝ, 0 < a → 0 < b → min a b ≤ m a b ∧ m a b ≤ max a b) →\n    (∀ a b c : ℝ, 0 < a → 0 < b → 0 < c → m (c * a) (c * b) = c * m a b) →\n    (∀ a b c d : ℝ, 0 < a → 0 < b → a ≤ c → b ≤ d → m a b ≤ m c d) →\n    ContinuousOn (fun p : ℝ × ℝ => m p.1 p.2) {p : ℝ × ℝ | 0 < p.1 ∧ 0 < p.2} →\n    (∀ a b : ℝ, 0 < a → 0 < b → Real.sqrt (a * b) ≤ m a b) →\n    ∀ (n : ℕ) (a : Fin (n + 1) → ℝ), (∀ i, 0 < a i) →\n      inClassA (n + 1) (fun i j => m (a i) (a j))\n",
+    "state": "preparing",
+    "target_digest": "86eca100469248dcaeca9231ce0a77bd9daee8519542650ec07088ed95d1b8a1"
+  },
+  "target_id": "proposition"
+}
