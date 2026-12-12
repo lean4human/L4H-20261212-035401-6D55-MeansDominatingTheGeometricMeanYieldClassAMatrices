@@ -25,7 +25,9 @@ private theorem stolarsky_half_eq_binomialMean {a b : ℝ} (ha : 0 < a) (hb : 0 
     Defs.stolarsky (1 / 2) a b = binomialMean a b := by
   by_cases hab : a = b
   · subst b
-    simpa only [Defs.stolarsky, if_pos rfl] using (binomialMean_diag ha.le).symm
+    calc
+      Defs.stolarsky (1 / 2) a a = a := by simp [Defs.stolarsky]
+      _ = binomialMean a a := (binomialMean_diag ha.le).symm
   have haSq := Real.sq_sqrt ha.le
   have hbSq := Real.sq_sqrt hb.le
   have hroots : Real.sqrt a ≠ Real.sqrt b := by
@@ -41,8 +43,10 @@ private theorem stolarsky_half_eq_binomialMean {a b : ℝ} (ha : 0 < a) (hb : 0 
     rw [hfactor]
     field_simp [sub_ne_zero.mpr hroots, hsum.ne'] <;> ring
   have hexponent : (1 : ℝ) / ((1 / 2 : ℝ) - 1) = -(2 : ℝ) := by norm_num
-  simp only [Defs.stolarsky, if_neg hab, if_neg (by norm_num : (1 / 2 : ℝ) ≠ 0),
-    if_neg (by norm_num : (1 / 2 : ℝ) ≠ 1), ← Real.sqrt_eq_rpow, hquotient, hexponent]
+  have hhalf_ne_zero : (1 / 2 : ℝ) ≠ 0 := by norm_num
+  have hhalf_ne_one : (1 / 2 : ℝ) ≠ 1 := by norm_num
+  rw [Defs.stolarsky, if_neg hab, if_neg hhalf_ne_zero, if_neg hhalf_ne_one]
+  simp only [← Real.sqrt_eq_rpow, hquotient, hexponent]
   have hbase : 0 < 2 / (Real.sqrt a + Real.sqrt b) := div_pos (by norm_num) hsum
   rw [Real.rpow_neg hbase.le, Real.rpow_two]
   unfold binomialMean
@@ -94,12 +98,13 @@ theorem wishpool_disproof : ¬ wishpool_target_prop := by
     intro i
     fin_cases i <;> simp [nodes, Real.exp_pos]
   have hA := h binomialMean hsym hbounds hhom hmono hcont.continuousOn hgeom 2 nodes hnodes
-  change Defs.InClassA (fun i j => binomialMean (nodes i) (nodes j)) at hA
   have hmatrix : ((fun i j => binomialMean (nodes i) (nodes j)) : Matrix (Fin 3) (Fin 3) ℝ) =
       Defs.stolarskyMatrix (1 / 2) nodes := by
     ext i j
-    exact (stolarsky_half_eq_binomialMean (hnodes i) (hnodes j)).symm
-  rw [hmatrix] at hA
+    simpa only [Defs.stolarskyMatrix, Matrix.of_apply] using
+      (stolarsky_half_eq_binomialMean (hnodes i) (hnodes j)).symm
+  have hOne : Defs.numPosEig (Defs.stolarskyMatrix (1 / 2) nodes) = 1 := by
+    rw [← hmatrix]
+    exact hA.2
   change 2 ≤ Defs.numPosEig (Defs.stolarskyMatrix (1 / 2) nodes) at hcount
-  rw [hA.2] at hcount
   omega
